@@ -1,7 +1,7 @@
 // src/components/About.jsx
 import React from 'react'
 import { motion } from 'framer-motion'
-import { FaCode, FaCloud, FaRobot, FaDatabase } from 'react-icons/fa'
+import { FaCode, FaCloud, FaRobot, FaDatabase, FaBug } from 'react-icons/fa'
 
 const About = () => {
   const features = [
@@ -9,6 +9,7 @@ const About = () => {
     { icon: FaCode, title: 'Frontend Dev', desc: 'React, Tailwind CSS, HTML/CSS' },
     { icon: FaDatabase, title: 'Backend Dev', desc: 'Node.js, Python, Java, SQL' },    
     { icon: FaCloud, title: 'Cloud & DevOps', desc: 'AWS, Docker, Git' },
+    { icon: FaBug, title: 'QA Tester', desc: 'Manual & API Testing, Postman, Jira, Bug Reporting' },
   ]
 
   return (
@@ -35,12 +36,16 @@ const About = () => {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl blur-xl opacity-30"></div>
-            <img
-              src="profile.jpg"
-              alt="Profile"
-              className="relative rounded-2xl shadow-2xl w-full object-cover"
-            />
+            <div className="relative mx-auto flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72 lg:w-96 lg:h-96 shrink-0">
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full blur-xl opacity-30"></div>
+              <img
+                src="/profile.png"
+                alt="Pranay Kumar"
+                width="384"
+                height="384"
+                className="relative rounded-full shadow-2xl w-full h-full object-cover object-center"
+              />
+            </div>
           </motion.div>
 
           <motion.div
@@ -85,7 +90,7 @@ const About = () => {
         </div>
 
         {/* Features Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-16">
           {features.map((feature, index) => (
             <motion.div
               key={index}

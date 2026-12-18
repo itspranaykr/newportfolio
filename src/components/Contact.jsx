@@ -157,7 +157,7 @@ I'm interested in connecting with you regarding opportunities.
             <div className="space-y-4">
               <div className="flex items-center gap-4 text-gray-400">
                 <FaEnvelope className="text-cyan-400 text-xl" />
-                <span>itspranaykr26@gmail.com</span>
+                <span>mrpranaykr26@gmail.com</span>
               </div>
               <div 
                 onClick={openWhatsApp}

@@ -3,9 +3,28 @@ import React, { useState } from 'react'
 import { 
   SiPython, SiJavascript, SiReact, 
   SiTailwindcss, SiPandas, SiMysql, SiMongodb,
-  SiHtml5, SiNodedotjs, SiGit, SiDocker
+  SiHtml5, SiNodedotjs, SiGit, SiDocker,
+  SiPostman, SiJira
 } from 'react-icons/si'
-import { FaCss3Alt } from 'react-icons/fa'
+import { FaCss3Alt, FaFileExcel } from 'react-icons/fa'
+
+// Power BI logo (react-icons no longer ships one, so it is drawn here)
+const PowerBiIcon = ({ className, style }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" className={className} style={style} aria-hidden="true">
+    <rect x="15" y="2" width="6" height="20" rx="1.5" />
+    <rect x="8.5" y="7" width="5.5" height="15" rx="1.5" opacity="0.8" />
+    <rect x="2" y="12" width="5.5" height="10" rx="1.5" opacity="0.6" />
+  </svg>
+)
+
+// Generative AI logo (sparkle mark), drawn inline so no extra package is needed
+const GenAiIcon = ({ className, style }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" className={className} style={style} aria-hidden="true">
+    <path d="M10 2l1.9 5.6L17.5 9.5l-5.6 1.9L10 17l-1.9-5.6L2.5 9.5l5.6-1.9L10 2z" />
+    <path d="M18 13l1 2.9 2.9 1-2.9 1L18 21l-1-3.1-2.9-1 2.9-1L18 13z" opacity="0.75" />
+    <path d="M19 2l.7 1.8 1.8.7-1.8.7L19 7l-.7-1.8-1.8-.7 1.8-.7L19 2z" opacity="0.55" />
+  </svg>
+)
 
 const Skills = () => {
   const [activeTab, setActiveTab] = useState('all')
@@ -27,6 +46,7 @@ const Skills = () => {
     { name: 'Pandas', icon: SiPandas, category: 'datascience', level: 85, color: '#150458' },
     { name: 'Machine Learning', icon: SiPython, category: 'datascience', level: 80, color: '#F7931E' },
     { name: 'Deep Learning', icon: SiPython, category: 'datascience', level: 75, color: '#FF6F00' },
+    { name: 'Gen AI', icon: GenAiIcon, category: 'datascience', level: 75, color: '#A855F7' },
     
     // Backend & Database
     { name: 'Node.js', icon: SiNodedotjs, category: 'backend', level: 78, color: '#339933' },
@@ -34,6 +54,14 @@ const Skills = () => {
     { name: 'MongoDB', icon: SiMongodb, category: 'database', level: 80, color: '#47A248' },
     { name: 'Docker', icon: SiDocker, category: 'devops', level: 75, color: '#2496ED' },
     { name: 'Git', icon: SiGit, category: 'devops', level: 85, color: '#F05032' },
+
+    // QA & Testing
+    { name: 'Postman', icon: SiPostman, category: 'testing', level: 80, color: '#FF6C37' },
+    { name: 'Jira', icon: SiJira, category: 'testing', level: 75, color: '#0052CC' },
+
+    // Analytics
+    { name: 'Power BI', icon: PowerBiIcon, category: 'analytics', level: 70, color: '#F2C811' },
+    { name: 'Excel', icon: FaFileExcel, category: 'analytics', level: 85, color: '#217346' },
   ]
 
   const tabs = [
@@ -43,6 +71,8 @@ const Skills = () => {
     { id: 'datascience', label: 'AI/ML' },
     { id: 'backend', label: 'Backend' },
     { id: 'database', label: 'Database' },
+    { id: 'testing', label: 'QA & Testing' },
+    { id: 'analytics', label: 'Analytics' },
   ]
 
   const filteredSkills = activeTab === 'all' 
@@ -106,7 +136,7 @@ const Skills = () => {
             <p className="text-gray-400 text-sm">Technologies</p>
           </div>
           <div className="bg-gray-900/40 rounded-xl p-4 text-center border border-gray-700">
-            <p className="text-3xl font-bold text-cyan-400">6</p>
+            <p className="text-3xl font-bold text-cyan-400">8</p>
             <p className="text-gray-400 text-sm">Categories</p>
           </div>
           <div className="bg-gray-900/40 rounded-xl p-4 text-center border border-gray-700">
